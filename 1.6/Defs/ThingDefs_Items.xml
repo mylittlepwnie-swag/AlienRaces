@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Abstract base for all species transformation serums -->
+  <ThingDef Name="HAR_SpeciesSerumBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>500</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>2.0</DeteriorationRate>
+    </statBases>
+    <altitudeLayer>Item</altitudeLayer>
+    <tickerType>Rare</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <isTechHediff>true</isTechHediff>
+    <techLevel>Spacer</techLevel>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+    </comps>
+    <pathCost>14</pathCost>
+    <resourceReadoutPriority>Last</resourceReadoutPriority>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>80</baseIngestTicks>
+      <chairSearchRadius>0</chairSearchRadius>
+      <nurseable>true</nurseable>
+      <drugCategory>Medical</drugCategory>
+      <ingestSound>Ingest_Inject</ingestSound>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <ingestCommandString>Administer {0}</ingestCommandString>
+      <ingestReportString>Administering {0}.</ingestReportString>
+      <useEatingSpeedStat>false</useEatingSpeedStat>
+      <outcomeDoers>
+        <!-- Specific race transformation will be defined in child defs -->
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <!-- Example: Human Transformation Serum -->
+  <ThingDef ParentName="HAR_SpeciesSerumBase">
+    <defName>HAR_SerumHuman</defName>
+    <label>human transformation serum</label>
+    <description>A sophisticated bioengineered serum that rewrites the genetic and biological makeup of the subject, transforming them into a human. The process is painless but causes temporary disorientation as the body adapts to its new form.\n\nThis serum contains carefully sequenced human DNA and advanced nanotechnology that reconstructs the subject's physiology at the cellular level.</description>
+    <graphicData>
+      <texPath>Things/Item/Drug/Penoxycyline</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.75</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MarketValue>1500</MarketValue>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="AlienRace.IngestionOutcomeDoer_ChangeRace">
+          <targetRace>Human</targetRace>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+</Defs>

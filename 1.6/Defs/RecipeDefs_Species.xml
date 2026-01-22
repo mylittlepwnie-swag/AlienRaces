@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Abstract base recipe for all species serums -->
+  <RecipeDef Name="HAR_MakeSpeciesSerumBase" Abstract="True">
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Drug</soundWorking>
+    <workSkill>Intellectual</workSkill>
+    <recipeUsers>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+    <researchPrerequisite>Fabrication</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+  </RecipeDef>
+
+  <!-- Recipe: Create Human Transformation Serum -->
+  <RecipeDef ParentName="HAR_MakeSpeciesSerumBase">
+    <defName>HAR_MakeSerumHuman</defName>
+    <label>create human transformation serum</label>
+    <description>Create a serum that transforms the subject into a human.</description>
+    <jobString>Creating human transformation serum.</jobString>
+    <workAmount>8000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineUltratech</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Neutroamine</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+          <customSummary>any raw meat from target species</customSummary>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <products>
+      <HAR_SerumHuman>1</HAR_SerumHuman>
+    </products>
+  </RecipeDef>
+
+</Defs>

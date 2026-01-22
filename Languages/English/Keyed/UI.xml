@@ -22,4 +22,8 @@
     <HAR.Options.RandomizeStartingPawns_Label>Randomize Starting Pawns on Reroll</HAR.Options.RandomizeStartingPawns_Label>
     <HAR.Options.RandomizeStartingPawns_Tooltip>True: Randomizing a starting pawn will allow for a complete reroll.\nFalse: All Settings stay on a reroll and only details will change.</HAR.Options.RandomizeStartingPawns_Tooltip>
     <HAR.StartingHumanlikesScenPart.Label>Starting with Humanlikes</HAR.StartingHumanlikesScenPart.Label>
+    <LetterLabelRaceTransformation>Race transformation</LetterLabelRaceTransformation>
+    <LetterRaceTransformation>{0} has been transformed from {1} into {2}! The transformation causes temporary disorientation, but they will adapt to their new form.</LetterRaceTransformation>
+    <HAR_TransformsInto>Transforms into</HAR_TransformsInto>
+    <HAR_TransformsIntoDesc>When administered, this serum will transform the subject into the specified species.</HAR_TransformsIntoDesc>
 </LanguageData>
